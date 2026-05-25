@@ -1,0 +1,496 @@
+:root {
+  --sand-dark: #1a120b;
+  --sand-stone: #2c2418;
+  --sand-light: #c9aa5f;
+  --gold-ancient: #e6b422;
+  --gold-dim: #b8860b;
+  --bronze: #cd7f32;
+  --blood-rust: #5e2b1a;
+  --fire-glow: #ff7e33;
+  --smoke-black: #0a0704;
+  --rune-blue: #3b5999;
+  --papyrus: #dbb87c;
+  --shadow-deep: rgba(0, 0, 0, 0.8);
+  --glow-intensity: 0px 0px 12px rgba(230, 180, 34, 0.6);
+  --transition-cinema: all 0.9s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none; 
+
+body {
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Cinema Ancient', 'Times New Roman', 'Segoe UI', serif;
+  background-color: #050302;
+  cursor: none;
+}
+
+@font-face {
+  font-family: 'Cinema Ancient';
+  src: local('Times New Roman'), local('Georgia');
+  font-weight: normal;
+  font-style: normal;
+}
+
+.ancient-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background: radial-gradient(ellipse at 30% 40%, #2a1e12 0%, #030201 90%);
+  overflow: hidden;
+}
+
+.ancient-bg::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" opacity="0.15"><path fill="none" stroke="%23b87c4f" stroke-width="1.5" d="M150,600 L250,450 L400,580 L550,400 L700,550 L850,380 L1000,520 L1150,450" /><path d="M200,700 L280,620 L340,690 L430,610 L510,700 L600,590 L700,700" stroke="%23a56b2f" fill="none"/><circle cx="900" cy="150" r="40" stroke="%23d4af37" stroke-width="1" fill="none"/><polygon points="100,100 120,80 140,105 120,125" fill="%23c4912e" opacity="0.3"/></svg>');
+  background-repeat: repeat;
+  background-size: 400px;
+  opacity: 0.2;
+  pointer-events: none;
+  animation: slowDrift 60s linear infinite;
+}
+
+.ancient-columns {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background-image: radial-gradient(ellipse at 20% 80%, rgba(0,0,0,0) 60%, #2a180a 100%);
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 800"><rect x="10" y="0" width="30" height="800" fill="%233d2b1a" opacity="0.2"/><rect x="150" y="0" width="40" height="800" fill="%233d2b1a" opacity="0.2"/><path d="M0,700 L200,680 L200,800 L0,800 Z" fill="%23271c0f" opacity="0.6"/></svg>');
+  background-repeat: repeat-x, repeat-y;
+  background-position: bottom;
+  pointer-events: none;
+}
+
+.moon-glow {
+  position: absolute;
+  top: 8%;
+  right: 5%;
+  width: 280px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(230,180,70,0.2) 0%, rgba(80,50,20,0) 80%);
+  border-radius: 50%;
+  filter: blur(35px);
+  animation: lunarPulse 12s infinite alternate;
+}
+
+.torch-flicker {
+  position: absolute;
+  bottom: 0;
+  left: 5%;
+  width: 180px;
+  height: 260px;
+  background: radial-gradient(ellipse at 30% 70%, rgba(255,100,30,0.25) 0%, transparent 70%);
+  filter: blur(25px);
+  animation: fireFlicker 0.25s infinite alternate;
+}
+
+.falling-sand {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(circle at 20% 30%, #aa7a3c 1px, transparent 1px);
+  background-size: 35px 35px;
+  opacity: 0.12;
+  pointer-events: none;
+  animation: sandFall 18s linear infinite;
+}
+
+.dust-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.rune-edge {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.45;
+  z-index: 2;
+  pointer-events: none;
+}
+.rune-top-left {
+  top: 20px;
+  left: 20px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23dbb87c" d="M20,10 L30,40 L10,30 L20,10Z" opacity="0.7"/><circle cx="45" cy="45" r="8" stroke="%23c9aa5f" fill="none"/></svg>');
+}
+.rune-top-right {
+  top: 20px;
+  right: 20px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23e6b422" d="M70,20 L80,45 L55,50 L70,20Z" opacity="0.6"/></svg>');
+}
+.rune-bottom-left, .rune-bottom-right {
+  bottom: 20px;
+  width: 100px;
+  height: 100px;
+}
+.rune-bottom-left {
+  left: 20px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="10,70 30,90 15,90" fill="%23b8860b" opacity="0.5"/></svg>');
+}
+.rune-bottom-right {
+  right: 20px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M70,70 L85,55 L90,80Z" fill="%23cd7f32"/></svg>');
+}
+
+.portal-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(2px);
+  z-index: 5;
+}
+
+.stone-panel {
+  width: 540px;
+  max-width: 85vw;
+  background: rgba(20, 14, 8, 0.75);
+  border: 2px solid rgba(201, 170, 95, 0.35);
+  border-radius: 0;
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(230, 180, 70, 0.2);
+  padding: 2.2rem 2rem 2.8rem;
+  position: relative;
+  backdrop-filter: brightness(0.95);
+  transition: var(--transition-cinema);
+  animation: emergeFromSand 1.8s ease-out;
+}
+
+.ornament-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+}
+.hieroglyph-row {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+.hieroglyph-row.top {
+  border-top: 2px solid #b8860b;
+  box-shadow: 0 -2px 5px rgba(230,180,34,0.2);
+}
+.hieroglyph-row.bottom {
+  border-bottom: 2px solid #b8860b;
+  bottom: 0;
+}
+
+.ancient-logo {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin-bottom: 20px;
+  position: relative;
+}
+.eye-of-horus {
+  width: 55px;
+  height: 55px;
+  background: radial-gradient(circle, #e6b422 10%, #5e3a1a 80%);
+  clip-path: polygon(50% 0%, 80% 20%, 100% 50%, 80% 80%, 50% 100%, 20% 80%, 0% 50%, 20% 20%);
+  box-shadow: 0 0 12px #d4af37;
+  animation: eyePulse 3s infinite;
+}
+
+.system-title {
+  text-align: center;
+  font-size: 1.7rem;
+  letter-spacing: 6px;
+  font-weight: 300;
+  color: #e6c97e;
+  text-shadow: 0 0 8px #b57c1c, 2px 2px 0px #2a1a05;
+  word-break: keep-all;
+  margin: 15px 0 5px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #c9aa5f;
+  margin-bottom: 35px;
+  letter-spacing: 2px;
+  border-top: 1px dotted #9a7b44;
+  display: inline-block;
+  width: 100%;
+  padding-top: 8px;
+}
+
+.input-group {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.engraved-plate {
+  position: relative;
+  background: #0f0b07;
+  border: 1.5px solid #7a5a2e;
+  box-shadow: inset 0 0 12px rgba(0,0,0,0.6), 0 6px 12px rgba(0,0,0,0.4);
+  transition: all 0.3s;
+}
+
+.ancient-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 18px 20px 12px 50px;
+  font-size: 1rem;
+  color: #f5e2b0;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  outline: none;
+  caret-color: #e6b422;
+  transition: 0.2s;
+}
+
+.floating-rune {
+  position: absolute;
+  left: 48px;
+  top: 18px;
+  font-size: 0.75rem;
+  color: #c2a156;
+  text-transform: uppercase;
+  pointer-events: none;
+  transition: 0.25s;
+  letter-spacing: 3px;
+  text-shadow: 0 0 2px #ffcc44;
+}
+
+.ancient-input:focus + .floating-rune,
+.ancient-input:not(:placeholder-shown) + .floating-rune {
+  top: -8px;
+  left: 18px;
+  font-size: 0.6rem;
+  background: #2b1d0e;
+  padding: 0 6px;
+  color: #f5bc70;
+}
+
+.glowing-symbol {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.9rem;
+  color: #e6b422;
+  filter: drop-shadow(0 0 4px gold);
+}
+
+.password-plate .ancient-input {
+  padding-right: 50px;
+}
+.ancient-eye {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  width: 28px;
+  height: 28px;
+  background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" fill="%23b8860b" viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5zM12 17c-2.8 0-5-2.2-5-5s2.2-5 5-5 5 2.2 5 5-2.2 5-5 5z"/><circle cx="12" cy="12" r="2.5"/></svg>');
+  background-size: contain;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: 0.2s;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  margin: 30px 0 15px;
+}
+.golden-pylon, .obsidian-altar {
+  flex: 1;
+  background: linear-gradient(145deg, #2a1e0f, #130e07);
+  border: 1px solid #c99f44;
+  padding: 14px 0;
+  font-size: 1.2rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  color: #efcd82;
+  position: relative;
+  cursor: pointer;
+  transition: 0.35s;
+  overflow: hidden;
+}
+.golden-pylon {
+  background: radial-gradient(circle at 30% 20%, #8b6b32, #2f2416);
+  box-shadow: 0 0 8px #ffbf55;
+}
+.golden-pylon:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 25px #f3b33d;
+  text-shadow: 0 0 6px #f7c56e;
+}
+.energy-pulse {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #f3bc5c 0%, transparent 80%);
+  opacity: 0;
+  transition: 0.2s;
+}
+.golden-pylon:active .energy-pulse {
+  opacity: 0.7;
+  animation: magicFlash 0.2s;
+}
+.obsidian-altar {
+  background: #1f170f;
+  border-color: #7c5d34;
+}
+.mystic-text-link {
+  background: none;
+  border: none;
+  color: #b8865b;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.25s;
+  width: 100%;
+  text-align: center;
+  margin-top: 12px;
+  text-shadow: 0 0 3px #5c3c1a;
+}
+.mystic-text-link:hover {
+  color: #f5bc6e;
+  text-shadow: 0 0 10px #ffb347;
+}
+
+@keyframes emergeFromSand {
+  0% { opacity: 0; transform: translateY(50px) scale(0.92); filter: blur(6px);}
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0);}
+}
+
+.cinematic-vignette {
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  box-shadow: inset 0 0 150px rgba(0,0,0,0.7);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.sand-mist {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+  background: linear-gradient(to top, #ad7a42, transparent);
+  opacity: 0.18;
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.custom-cursor {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #deb887;
+  border-radius: 0;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: 0.07s linear;
+  background: radial-gradient(circle, rgba(230,180,70,0.3), transparent);
+  box-shadow: 0 0 15px gold;
+  mix-blend-mode: difference;
+}
+
+.particle-container {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  pointer-events: none;
+}
+@keyframes glowPulse {
+  0% { text-shadow: 0 0 2px gold;}
+  100% { text-shadow: 0 0 12px #ffaa33;}
+}
+
+.sound-rune {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #2f2416;
+  border: 1px solid #c2a14d;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  cursor: pointer;
+  z-index: 100;
+  color: #e6bc6b;
+  transition: all 0.25s;
+}
+
+.energy-rings {
+  position: absolute;
+  bottom: -15px;
+  left: 10%;
+  width: 80%;
+  height: 70px;
+  background: radial-gradient(ellipse, #e6b42220, transparent);
+  filter: blur(12px);
+  animation: waveGlow 4s infinite;
+}
+
+@keyframes waveGlow {
+  0% { opacity: 0.2; transform: scaleX(0.95);}
+  100% { opacity: 0.6; transform: scaleX(1.05);}
+}
+
+@keyframes lunarPulse {
+  0% { opacity: 0.3; transform: scale(0.95);}
+  100% { opacity: 0.7; transform: scale(1.1);}
+}
+@keyframes fireFlicker {
+  0% { opacity: 0.3; filter: blur(24px);}
+  100% { opacity: 0.6; filter: blur(30px);}
+}
+@keyframes sandFall {
+  0% { background-position: 0 0;}
+  100% { background-position: 100px 300px;}
+}
+@keyframes eyePulse {
+  0% { box-shadow: 0 0 0px #e6b422; opacity: 0.8;}
+  100% { box-shadow: 0 0 20px #ffdf8c; opacity: 1;}
+}
+@keyframes magicFlash {
+  0% { opacity: 0.8; transform: scale(1);}
+  100% { opacity: 0; transform: scale(1.4);}
+}
+@media (max-width: 650px) {
+  .stone-panel { padding: 1.5rem; width: 90vw;}
+  .system-title { font-size: 1.2rem; letter-spacing: 3px;}
+  .action-buttons { flex-direction: column; gap: 15px;}
+  .golden-pylon, .obsidian-altar { padding: 10px;}
+}

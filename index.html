@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Archive of Lost Civilizations | Sacred Portal</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ancient-bg">
+    <div class="sand-overlay"></div>
+    <div class="dust-particles" id="dustCanvas"></div>
+    <div class="moon-glow"></div>
+    <div class="torch-flicker"></div>
+    <div class="rune-edge rune-top-left"></div>
+    <div class="rune-edge rune-top-right"></div>
+    <div class="rune-edge rune-bottom-left"></div>
+    <div class="rune-edge rune-bottom-right"></div>
+    <div class="ancient-columns"></div>
+    <div class="falling-sand"></div>
+  </div>
+
+  <main class="portal-container">
+    <div class="stone-panel">
+      <div class="ornament-border">
+        <div class="hieroglyph-row top"></div>
+        <div class="hieroglyph-row bottom"></div>
+      </div>
+
+      <div class="ancient-logo">
+        <div class="eye-of-horus"></div>
+        <div class="sacred-sun"></div>
+      </div>
+
+      <h1 class="system-title">ARCHIVE OF LOST CIVILIZATIONS</h1>
+      <p class="subtitle">✦ Only the chosen may enter ✦</p>
+
+      <form id="sacredForm" class="sacred-form">
+        <div class="input-group">
+          <div class="engraved-plate">
+            <input type="email" id="emailInput" class="ancient-input" placeholder=" " autocomplete="off">
+            <label for="emailInput" class="floating-rune">✧ SEALED SCRIBE ✧</label>
+            <span class="glowing-symbol">𓋴</span>
+          </div>
+          <div class="rune-focus-glow"></div>
+        </div>
+
+        <div class="input-group">
+          <div class="engraved-plate password-plate">
+            <input type="password" id="passwordInput" class="ancient-input" placeholder=" " autocomplete="off">
+            <label for="passwordInput" class="floating-rune">✧ FORBIDDEN KEY ✧</label>
+            <span class="glowing-symbol">𓂀</span>
+            <button type="button" id="togglePasswordBtn" class="ancient-eye" aria-label="Reveal secret runes"></button>
+          </div>
+          <div class="particle-container" id="passwordParticles"></div>
+        </div>
+
+     
+        <div class="action-buttons">
+          <button type="submit" id="loginBtn" class="golden-pylon">
+            <span class="metal-text">LOGIN</span>
+            <div class="energy-pulse"></div>
+            <div class="ancient-flash"></div>
+          </button>
+          <button type="button" id="registerBtn" class="obsidian-altar">
+            <span>REGISTER</span>
+            <div class="stone-runes"></div>
+          </button>
+        </div>
+        
+        <div class="forgot-container">
+          <button type="button" id="forgotBtn" class="mystic-text-link">𓋹 FORGOTTEN INCANTATION 𓋹</button>
+        </div>
+      </form>
+
+      <div class="energy-rings"></div>
+    </div>
+
+    <div class="sand-mist"></div>
+    <div class="cinematic-vignette"></div>
+  </main>
+
+  <div class="custom-cursor"></div>
+
+  <audio id="templeAmbience" loop preload="auto">
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+  <button id="soundActivate" class="sound-rune" aria-label="activate ancient resonance">𓁈</button>
+
+  <script src="app.js"></script>
+</body>
+</html>
